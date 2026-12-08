@@ -1,0 +1,34 @@
+{
+  "seed": 42,
+  "epochs": 100,
+  "batch_size": 32,
+  "dataloader_workers": -1,
+  "prefetch_factor": null,
+  "learning_rate": 1e-4,
+  "weight_decay": 1e-4,
+  "ckpt_dir": "checkpoint/",
+  "monitor": "loss",
+  "early_stopping": true,
+  "patience": 15,
+  "delta": 0.0,
+  "cache_mode": "ram",
+  "model": {
+    "backbone": "DenseNet121",
+    "pretrained": true,
+    "num_classes": 93
+  },
+  "dataset_splitter": {
+    "dataset_name": "rice",
+    "dataset_root": "/marimo/Rice_Maze_Dataset",
+    "dataset_path": null,
+    "hf_repo_id": "hoangphihung442004/Rice_Maze_Dataset",
+    "auto_download": true,
+    "seed": 42,
+    "val_ratio": 0.2,
+    "use_existing_splits": true,
+    "save_results": true
+  },
+  "image_features": {
+    "image_size": 224
+  }
+}

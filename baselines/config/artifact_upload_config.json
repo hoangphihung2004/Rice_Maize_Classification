@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "source_dir": "/marimo/Rice_Maize_Classification",
+  "zip_path": "/marimo/Rice_Maize_Classification.zip",
+  "repo_id": "hoangphihung442004/Results_Rice_Maize",
+  "repo_type": "dataset",
+  "revision": "baseline",
+  "create_repo": true
+}
