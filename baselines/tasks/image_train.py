@@ -77,7 +77,6 @@ class ImageTrainer:
         self.optimizer = optimizer or optim.Adam(
             self.model.parameters(),
             lr=config.learning_rate,
-            weight_decay=config.weight_decay,
         )
 
         self.evaluator = ImageEvaluator(

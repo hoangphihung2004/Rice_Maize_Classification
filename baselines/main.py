@@ -109,7 +109,6 @@ def run_training(
     optimizer = optim.Adam(
         model.parameters(),
         lr=config.learning_rate,
-        weight_decay=config.weight_decay,
     )
 
     trainer = ImageTrainer(
@@ -149,7 +148,7 @@ def main() -> None:
     logger.info(f"  - Image Size:       {config.image_features.image_size}x{config.image_features.image_size} (OpenCV INTER_LINEAR)")
     logger.info(f"  - Cache Mode:       {config.cache_mode}")
     logger.info(f"  - Epochs / Batch:   {config.epochs} / {config.batch_size}")
-    logger.info(f"  - LR / WeightDecay: {config.learning_rate} / {config.weight_decay}")
+    logger.info(f"  - Optimizer / LR:   Adam / {config.learning_rate}")
     logger.info(f"  - Monitor Metric:   {config.monitor} (early_stopping={config.early_stopping}, patience={config.patience})")
     logger.info("==================================================")
 

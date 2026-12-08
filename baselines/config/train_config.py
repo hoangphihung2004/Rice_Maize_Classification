@@ -139,7 +139,6 @@ class ImageTrainConfig(BaseModel):
         description="Prefetch factor per DataLoader worker (None uses PyTorch default).",
     )
     learning_rate: float = Field(default=1e-4, gt=0.0, description="Adam initial learning rate.")
-    weight_decay: float = Field(default=1e-4, ge=0.0, description="Weight decay for Adam optimizer.")
     ckpt_dir: str = Field(default="checkpoint/", description="Base directory to save checkpoints and logs.")
     monitor: Literal["loss", "accuracy"] = Field(
         default="loss",

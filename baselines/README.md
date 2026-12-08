@@ -4,7 +4,7 @@ Standardized pure single-task image classification baseline pipeline for **Rice 
 
 ## Key Design
 
-* **100% Config-Driven:** All parameters (`dataset_name`, `backbone`, `image_size`, `epochs`, `batch_size`, `learning_rate`, `weight_decay`, `monitor`, `early_stopping`, `cache_mode`, auto-download, HF artifact upload) live in `config/train_config.json` and `config/artifact_upload_config.json` — run directly with `python main.py` (no CLI flags required).
+* **100% Config-Driven:** All parameters (`dataset_name`, `backbone`, `image_size`, `epochs`, `batch_size`, `learning_rate`, `monitor`, `early_stopping`, `cache_mode`, auto-download, HF artifact upload) live in `config/train_config.json` and `config/artifact_upload_config.json` — run directly with `python main.py` (no CLI flags required).
 * **Dual-Dataset Support (`"rice"` & `"maize"`):**
   * **Rice (93 classes, `360×480` PNG):** 8,895 official train → ~7,116 train / ~1,779 val (stratified 80:20, `seed=42`) + **2,275 official test** (100% untouched).
   * **Maize (224 classes, `409×342` PNG):** 4,307 official train → ~3,446 train / ~861 val (stratified 80:20, `seed=42`) + **1,292 official test** (100% untouched). Safe minority-class handling (`n_val = max(1, min(n - 1, round(n * val_ratio)))`) guarantees `>= 1` train and `>= 1` val sample per class (Maize class `227`: 3 train / 1 val).
