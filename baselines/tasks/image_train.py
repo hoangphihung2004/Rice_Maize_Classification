@@ -74,7 +74,7 @@ class ImageTrainer:
         self._backup_configs_and_splits(train_config_path)
 
         self.criterion = VarietyCELoss()
-        self.optimizer = optimizer or optim.AdamW(
+        self.optimizer = optimizer or optim.Adam(
             self.model.parameters(),
             lr=config.learning_rate,
             weight_decay=config.weight_decay,

@@ -106,7 +106,7 @@ def run_training(
     run_ckpt_dir = os.path.join(base_dir, config.dataset_splitter.dataset_name, model_name)
     runtime_cfg_path = write_runtime_config(config, os.path.join(run_ckpt_dir, "train_config.json"))
 
-    optimizer = optim.AdamW(
+    optimizer = optim.Adam(
         model.parameters(),
         lr=config.learning_rate,
         weight_decay=config.weight_decay,
