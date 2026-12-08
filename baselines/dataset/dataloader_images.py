@@ -235,7 +235,7 @@ class CropVarietyImageDataLoader:
     def __init__(
         self,
         batch_size: int = 32,
-        dataloader_workers: int = -1,
+        dataloader_workers: int = 4,
         prefetch_factor: Optional[int] = None,
         cache_mode: str = "ram",
         image_cache_dir: str = DEFAULT_IMAGE_CACHE_ROOT,

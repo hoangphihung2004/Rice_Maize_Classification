@@ -12,6 +12,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
+
 import cv2
 import numpy as np
 from tqdm import tqdm
@@ -107,6 +109,7 @@ def ensure_dataset_available(config: SplitterConfig) -> Path:
             f"and auto_download=False. Download '{config.hf_repo_id}' into '{config.dataset_root}' first."
         )
 
+    os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
     token = os.environ.get("HF_TOKEN")
     if not token:
         try:

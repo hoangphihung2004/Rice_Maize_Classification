@@ -5,6 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
+os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
+
 from config import ArtifactUploadConfig, TrainConfig
 
 logger = logging.getLogger(__name__)
@@ -127,6 +129,7 @@ def upload_artifact_if_enabled(
     if not upload_config.repo_id:
         raise ValueError("artifact_upload.repo_id must be set when artifact_upload.enabled is true.")
 
+    os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
     token = os.environ.get("HF_TOKEN")
     if not token:
         try:

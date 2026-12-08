@@ -130,9 +130,9 @@ class ImageTrainConfig(BaseModel):
     epochs: int = Field(default=100, gt=0, description="Maximum training epochs.")
     batch_size: int = Field(default=32, gt=0, description="Mini-batch size.")
     dataloader_workers: int = Field(
-        default=-1,
+        default=4,
         ge=-1,
-        description="Number of DataLoader workers (-1 selects automatically).",
+        description="Number of DataLoader workers (default: 4 for Marimo gVisor GPU safety; lower to 2 for image_size >= 384).",
     )
     prefetch_factor: Optional[int] = Field(
         default=None,

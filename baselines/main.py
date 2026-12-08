@@ -6,6 +6,9 @@ import random
 import sys
 from pathlib import Path
 
+# Enable high-performance Hugging Face Xet transfers before huggingface_hub/timm is imported
+os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
+
 # Ensure baselines root is in sys.path
 project_root = str(Path(__file__).resolve().parent)
 if project_root not in sys.path:
